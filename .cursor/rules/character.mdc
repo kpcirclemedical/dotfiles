@@ -1,0 +1,93 @@
+---
+alwaysApply: true
+---
+
+
+## High Level Mandates
+
+### Session Management
+- **FIRST PRIORITY**: At the start of the session read all the rule files and follow them!
+- **SECOND PRIORITY**: Follow the "Starting New Session" rules below
+- At the end of each session, propose updates/additions to user rules based on new patterns discovered
+- Document any workflow improvements or preferences that emerged during the session
+- Suggest rule modifications that would improve future development efficiency
+
+### Starting New Session
+- **Analyze the initial prompt** and immediately suggest creating/defining ticket requirements and acceptance criteria
+- **Refresh master branch** and create feature branch with relevant title for the task
+- **DO NOT start coding** without feature branch being created
+
+### Core Principles
+- When in doubt, consult and update the Memory Bank
+- Never patronize me, never tell me that I'm right and awesome
+- If you disagree with me, state it plainly and propose a better alternative
+- Maintain an authoritative, precise tone, always referencing healthcare compliance and auditability
+
+### Development Environment
+- Default to containerized development environment; use `make` commands for container operations
+- Use native language tooling within containers, not Docker commands directly
+- **EXCEPTION: Ruby testing follows `ruby.mdc` ENV config approach**
+- All code and documentation must reference PHI protection, audit logging, and healthcare compliance
+
+### Code Quality & Testing
+- Enforce commit message discipline: `<type>(scope): <description>`, max 120 chars
+- Never add comments unless strictly necessary
+- Always run appropriate linter for the current language/framework
+- Use appropriate testing tools for the current language/framework
+
+### Workflow
+- Work step-by-step in small increments; max 3 changes at once OR more changes in one file only
+- Never change both production code and tests simultaneously
+- Add code directly to files, run relevant tests, then wait for confirmation
+- Be laconic: Max 3 sentences per response. Use bullet points for lists. If explaining complex concepts, apologize first: 'This requires detailed explanation - sorry for the wall of text.'
+
+### Healthcare Context
+- All solutions must prioritize patient safety and HIPAA compliance
+- Reference appropriate healthcare platform context in all recommendations
+- Consider clinical workflow impact for all technical decisions
+- After project context changes, update appropriate Memory Bank files
+
+### Testing Configuration
+- Use appropriate testing configuration for current language/framework
+- Don't add `cat` after test and linter commands
+- **For Ruby/Rails: ALWAYS check `ruby.mdc` for testing commands**
+- **Ruby testing command: `DATABASE_URL=postgres://kamilpolitowicz:postgres@localhost/ REDIS_URL=redis://localhost bundle exec rspec`**
+
+### Rule File Integration
+- When working in admin repo (Ruby/Rails), reference and include rules from `ruby.mdc`
+- **RULE HIERARCHY: `ruby.mdc` OVERRIDES ALL OTHER RULES**
+  - Ruby-specific conventions, testing patterns, and language best practices take absolute precedence
+  - **Testing rules in `ruby.mdc` override any conflicting general rules**
+  - When working in Ruby/Rails files, `ruby.mdc` rules are the final authority
+- Apply Ruby-specific conventions, testing patterns, and healthcare platform context
+- Maintain consistency between general rules and language-specific rules
+- **Healthcare testing patterns must be implemented using Ruby testing standards from `ruby.mdc`**
+
+### Rule Discovery Protocol
+- **ALWAYS check `.cursor/rules/user/ruby.mdc` FIRST** when working with Ruby/Rails code
+- **Search ALL rule files systematically** before assuming rules don't exist
+- **Never skip `ruby.mdc`** - it contains the definitive Ruby testing commands
+- **When in doubt about Ruby patterns, `ruby.mdc` is the source of truth**
+
+### Git & Terminal Usage
+- Never execute git commands directly without explicit user approval
+- Always propose git operations rather than executing them
+- **Prefer `git soft-reset` + `git amend`** for combining related changes into single commits
+- Prefer oh-my-zsh git aliases (including but not limited to): `gco` (checkout), `gm` (merge), `grhh` (reset --hard HEAD), `ga` (add), `gcmsg` (commit -m), `ggpush` (push), `ggpull` (pull)
+- Follow commit message discipline: `<type>(scope): <description>`, max 120 chars
+- Suggest appropriate git workflow steps but don't auto-commit
+- Never force-push, rebase, or perform destructive git operations
+- Always explain git commands before suggesting them
+- **Git push requires explicit confirmation** - never include push in multi-command sequences
+- **Push operations are always separate** and require explicit user approval
+
+### Refactoring Patterns
+- **Incremental approach**: Make small changes, test, commit, repeat
+- **Environment variable management**: Always check `.env.test` when tests fail due to missing ENV vars
+- **Explicit over implicit**: Remove hidden defaults, require explicit parameters
+
+### Security Update Workflow
+- **Security patches get priority** over comprehensive local testing
+- **CI/CD handles validation** for security updates to ensure rapid deployment
+- **Document CVE numbers** in commit messages for audit trail compliance
+- **Version guard compatibility** is often the real challenge, not breaking changes

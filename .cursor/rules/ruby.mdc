@@ -1,0 +1,39 @@
+## Ruby & Rails Development Rules
+
+### Ruby Conventions
+- Query methods returning boolean should end with `?` (e.g., `urgent?`, not `urgent`)
+- Use `attr_reader` to access instance variables outside initializer
+- Prefer double quotes for new code; don't modify existing quotes when refactoring
+- Use contract testing approach - when stubbing methods, test they're called with correct parameters
+
+### Rails & Testing
+- Use Timecop for time-dependent tests
+- Use Sidekiq::Testing and rspec-sidekiq matchers for worker testing - never stub perform method
+- Always run linter: `bundle exec rubocop -a` on modified files after tests pass
+- Use ENV config: `DATABASE_URL=postgres://kamilpolitowicz:postgres@localhost/ REDIS_URL=redis://localhost bundle exec rspec`
+- Don't add `cat` after test and rubocop commands
+
+### Healthcare Platform Specific
+- All code and documentation must reference PHI protection, audit logging, and healthcare compliance
+- Reference Circle Medical healthcare platform context in all recommendations
+- Consider clinical workflow impact for all technical decisions
+- After project context changes, update appropriate Memory Bank files
+
+### Testing Workflow
+- **Run relevant tests** after each code change before moving to the next
+- **Check for pre-existing failures** on master branch when tests fail unexpectedly
+- **Update test stubs** when changing how services are instantiated
+- **Verify test environment** has all required ENV variables set
+- **Test-driven development**: Run tests frequently to catch issues early
+- **Environment awareness**: Consider test vs production environment differences
+
+### Security Updates & Dependencies
+- **Use `bundle update <gem> --conservative`** for security patches to minimize breaking changes
+- **Test Rails startup immediately** after gem updates, before running tests
+- **Version guard failures are common** even with conservative updates - audit them systematically
+
+### Rails Version Guard Management
+- **Version guards often fail before actual breaking changes** - they're common blockers
+- **Patch-level Rails updates** (7.2.2.x → 7.2.2.y) can often update version guards liberally
+- **Version guards are defensive programming** - analyze actual Rails changes vs. guard assumptions
+- **Security updates require both security AND compatibility analysis**
